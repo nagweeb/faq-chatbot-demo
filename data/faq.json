@@ -1,0 +1,114 @@
+{
+  "business": {
+    "name": "Harbor Grill",
+    "phone": "(555) 014-2290",
+    "address": "18 Wharf Street, Port Alder"
+  },
+  "faqs": [
+    {
+      "id": "hours",
+      "category": "hours",
+      "question": "What are your opening hours?",
+      "keywords": ["hours", "open", "opening", "close", "closing", "time", "today", "tonight", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "weekend", "lunch", "dinner"],
+      "answer": "We're open Tuesday to Thursday 11:30am to 9pm, Friday and Saturday 11:30am to 10pm, and Sunday 11am to 8pm. We're closed on Mondays."
+    },
+    {
+      "id": "holiday-hours",
+      "category": "hours",
+      "question": "Are you open on holidays?",
+      "keywords": ["holiday", "holidays", "christmas", "thanksgiving", "new year", "easter", "july", "independence", "memorial", "labor", "closed"],
+      "answer": "We're closed on Thanksgiving, Christmas Day and New Year's Day. On Christmas Eve and New Year's Eve we close early at 6pm. All other holidays we keep our normal hours."
+    },
+    {
+      "id": "order-online",
+      "category": "ordering",
+      "question": "Can I order online?",
+      "keywords": ["order", "online", "website", "app", "takeout", "take out", "takeaway", "to go", "menu"],
+      "answer": "Yes. You can order for pickup or delivery on our website under Order Online, any time we're open. Online ordering closes 30 minutes before closing time."
+    },
+    {
+      "id": "delivery-area",
+      "category": "delivery",
+      "question": "Where do you deliver?",
+      "keywords": ["deliver", "delivery", "area", "zone", "radius", "miles", "address", "far", "neighborhood"],
+      "answer": "We deliver within 4 miles of the restaurant, which covers Port Alder, Eastbank and North Cove. Enter your address at checkout and it will tell you if you're in range."
+    },
+    {
+      "id": "delivery-fees",
+      "category": "delivery",
+      "question": "How much is delivery?",
+      "keywords": ["delivery", "fee", "fees", "cost", "charge", "minimum", "free", "price", "long", "wait", "eta"],
+      "answer": "Delivery is $3.99 with a $20 minimum order, and it's free on orders over $60. Most deliveries arrive in 35 to 50 minutes."
+    },
+    {
+      "id": "pickup",
+      "category": "ordering",
+      "question": "How does pickup work?",
+      "keywords": ["pickup", "pick up", "collect", "curbside", "ready", "waiting"],
+      "answer": "Pickup orders are usually ready in 20 to 25 minutes. Come to the host stand inside, or call us from the lot and we'll bring it out to your car."
+    },
+    {
+      "id": "reservations",
+      "category": "dining",
+      "question": "Do you take reservations?",
+      "keywords": ["reservation", "reservations", "book", "booking", "table", "reserve", "walk in", "walk-in", "party", "group", "wait"],
+      "answer": "Yes. You can book a table on our website for groups of up to 8. Walk-ins are always welcome, and for groups larger than 8 please call us."
+    },
+    {
+      "id": "payment",
+      "category": "payment",
+      "question": "What payment methods do you accept?",
+      "keywords": ["pay", "payment", "card", "cards", "cash", "credit", "debit", "apple pay", "google pay", "visa", "mastercard", "amex", "gift card", "split", "check"],
+      "answer": "We accept cash, all major credit and debit cards, Apple Pay and Google Pay, and Harbor Grill gift cards. We're happy to split the check up to 4 ways."
+    },
+    {
+      "id": "parking",
+      "category": "visiting",
+      "question": "Is there parking?",
+      "keywords": ["parking", "park", "car", "lot", "garage", "street", "accessible", "wheelchair"],
+      "answer": "We have a free 30-space lot behind the restaurant, entered from Mill Lane, including 2 accessible spaces. Street parking on Wharf Street is free after 6pm."
+    },
+    {
+      "id": "catering",
+      "category": "catering",
+      "question": "Do you offer catering?",
+      "keywords": ["catering", "cater", "event", "events", "party", "office", "wedding", "private", "large order", "platter", "platters"],
+      "answer": "Yes. We cater events for 15 to 150 guests with platters, a raw bar and a hot buffet. Please give us at least 72 hours notice, and email catering@harborgrill.example or call us for a quote."
+    },
+    {
+      "id": "allergen-nuts",
+      "category": "allergens",
+      "question": "Do your dishes contain nuts?",
+      "keywords": ["nut", "nuts", "peanut", "peanuts", "tree nut", "almond", "almonds", "walnut", "pecan", "cashew", "pistachio", "pesto", "allergy", "allergic", "allergen"],
+      "answer": "Our kitchen is not nut-free. The almond-crusted halibut, the pesto linguine and the pecan pie contain tree nuts. We do not cook with peanuts or peanut oil; our fryers use canola oil."
+    },
+    {
+      "id": "allergen-gluten",
+      "category": "allergens",
+      "question": "Do you have gluten-free options?",
+      "keywords": ["gluten", "gluten-free", "gluten free", "celiac", "coeliac", "wheat", "flour", "bread", "batter", "allergy", "allergic", "allergen"],
+      "answer": "Dishes marked GF on our menu are made without gluten ingredients, including the grilled fish of the day, the steamed mussels and all of our salads without croutons. Our fried foods share a fryer with battered items, so they are not safe for celiac guests."
+    },
+    {
+      "id": "allergen-dairy",
+      "category": "allergens",
+      "question": "Can you make dishes dairy-free?",
+      "keywords": ["dairy", "dairy-free", "dairy free", "milk", "lactose", "butter", "cheese", "cream", "vegan", "allergy", "allergic", "allergen"],
+      "answer": "Many of our grilled dishes are finished with butter, but we can cook them with olive oil instead on request. The clam chowder, the mac and cheese and all of our desserts contain dairy and cannot be made dairy-free."
+    },
+    {
+      "id": "allergen-shellfish",
+      "category": "allergens",
+      "question": "Is shellfish used in your kitchen?",
+      "keywords": ["shellfish", "shrimp", "prawn", "prawns", "crab", "lobster", "clam", "clams", "mussel", "mussels", "oyster", "oysters", "scallop", "scallops", "seafood", "allergy", "allergic", "allergen"],
+      "answer": "Yes, shellfish is prepared throughout our kitchen, and our fryers and grill are shared with shellfish. We cannot guarantee any dish is free from shellfish cross-contact."
+    },
+    {
+      "id": "kids",
+      "category": "dining",
+      "question": "Do you have a kids menu?",
+      "keywords": ["kids", "kid", "children", "child", "family", "high chair", "highchair", "booster"],
+      "answer": "Yes. Our kids menu is for ages 12 and under, with fish and chips, grilled chicken and pasta, each with a drink for $9. High chairs and booster seats are available."
+    }
+  ]
+}

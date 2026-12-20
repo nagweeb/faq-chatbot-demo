@@ -1,0 +1,23 @@
+# Cloudflare Worker settings for the FAQ chatbot backend.
+# Deploy with: npx wrangler deploy  (from the backend folder)
+
+name = "faq-chatbot"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# The client's website address(es), comma separated, so only their site can call this Worker.
+# Example: "https://www.harborgrill.com,https://harborgrill.com"
+# "*" allows any site, which is fine for testing but not for a live client.
+ALLOWED_ORIGINS = "*"
+
+# The API key is NOT set here. Set it as a secret instead:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+
+# Per-IP rate limit: 10 questions per 60 seconds.
+# namespace_id is any number you pick, unique within your Cloudflare account.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }

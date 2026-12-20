@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor Grill · Port Alder</title>
+  <meta name="description" content="Demo restaurant site for the FAQ chat widget. Harbor Grill is a fictional business.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* A plain restaurant homepage, here only to show the chat widget in place */
+    :root {
+      --bg: #f7f4ee;
+      --card: #fdfbf7;
+      --raised: #efe9df;
+      --text: #1f1b16;
+      --text-2: #5e554a;
+      --muted: #756c60;
+      --line: rgba(31, 27, 22, 0.1);
+      --accent: #1d5566;      /* harbor teal, same as the widget's brand color */
+      --slate: #22292b;       /* the specials board */
+      --chalk: #ece6d8;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 400 16px/1.55 "Instrument Sans", system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding-inline: 32px; }
+
+    .demo-note {
+      background: var(--raised); color: var(--text-2);
+      font-size: 13px; line-height: 20px; text-align: center; padding: 8px 16px;
+    }
+    .demo-note a { text-underline-offset: 2px; }
+
+    /* Navigation */
+    header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; gap: 32px; height: 68px; }
+    .logo { font-family: "Fraunces", serif; font-size: 22px; font-weight: 500; text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; margin-left: auto; font-size: 15px; }
+    .nav-links a { text-decoration: none; color: var(--text-2); transition: color 140ms var(--ease); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 44px; padding: 0 20px; border-radius: 10px;
+      font: 500 15px/1 "Instrument Sans", sans-serif; text-decoration: none;
+      transition: background-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #164452; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid rgba(31, 27, 22, 0.16); }
+    .btn-secondary:hover { background: var(--raised); }
+    .nav .btn { height: 36px; padding: 0 16px; font-size: 14px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Hero: text on the left, today's specials board on the right */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+      padding-block: 88px 96px;
+    }
+    .eyebrow { margin: 0 0 16px; font-size: 15px; color: var(--text-2); }
+    h1 {
+      margin: 0; font-family: "Fraunces", serif; font-weight: 400;
+      font-size: 60px; line-height: 1.05; letter-spacing: -0.02em;
+    }
+    .lede { margin: 24px 0 32px; max-width: 30rem; font-size: 19px; line-height: 30px; color: var(--text-2); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .chat-hint { margin: 28px 0 0; font-size: 14px; color: var(--muted); }
+
+    .board {
+      background: var(--slate); color: var(--chalk);
+      border-radius: 16px; padding: 32px 32px 28px;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 20px 40px rgba(31, 27, 22, 0.14);
+    }
+    .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .board h2 { margin: 0; font-family: "Fraunces", serif; font-weight: 400; font-size: 28px; }
+    .board-date { font-size: 13px; color: rgba(236, 230, 216, 0.66); }
+    .board ul { list-style: none; margin: 24px 0 0; padding: 0; }
+    .board li {
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 16px;
+      padding: 16px 0; border-top: 1px dashed rgba(236, 230, 216, 0.22);
+    }
+    .dish { font-size: 17px; font-weight: 500; }
+    .price { font-variant-numeric: tabular-nums; font-size: 17px; }
+    .desc { grid-column: 1 / -1; font-size: 14px; line-height: 20px; color: rgba(236, 230, 216, 0.7); }
+    .tag { font-size: 12px; color: #a9d3c7; margin-left: 8px; font-weight: 400; }
+    .board-foot { margin: 12px 0 0; font-size: 13px; color: rgba(236, 230, 216, 0.66); }
+
+    /* Visit section */
+    .visit { border-top: 1px solid var(--line); padding: 80px 0 96px; }
+    .visit h2 { margin: 0 0 40px; font-family: "Fraunces", serif; font-weight: 400; font-size: 36px; line-height: 1.15; }
+    .visit-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .panel h3 { margin: 0 0 16px; font-size: 16px; font-weight: 600; }
+    .panel p { margin: 0 0 8px; color: var(--text-2); font-size: 15px; }
+    .hours { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .hours td { padding: 6px 0; border-top: 1px solid var(--line); }
+    .hours tr:first-child td { border-top: 0; }
+    .hours td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-2); }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0 112px; font-size: 14px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; padding-block: 56px 72px; }
+      .visit-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding-inline: 20px; }
+      .nav-links { display: none; }
+      .nav .btn { margin-left: auto; }
+      h1 { font-size: 40px; }
+      .lede { font-size: 17px; line-height: 27px; }
+      .board { padding: 24px 20px 20px; }
+      .visit { padding-block: 56px 72px; }
+      .visit h2 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo-note">
+    Demo site for an embeddable FAQ chatbot. Harbor Grill is a made-up restaurant.
+    <a href="https://github.com/nagweeb/faq-chatbot-demo">View the code</a>
+  </p>
+
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#">Harbor Grill</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#">Menu</a>
+        <a href="#visit">Visit</a>
+        <a href="#">Catering</a>
+        <a href="#">Gift cards</a>
+      </nav>
+      <a class="btn btn-primary" href="#">Order online</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">18 Wharf Street, Port Alder</p>
+        <h1>Fish off the boats, grilled over oak on the wharf</h1>
+        <p class="lede">A neighborhood seafood grill since 1998. Lunch and dinner six days a week, with pickup, delivery and a raw bar.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#">Order for pickup or delivery</a>
+          <a class="btn btn-secondary" href="#">Book a table</a>
+        </div>
+        <p class="chat-hint">Questions about hours, delivery or allergens? Ask in the chat, bottom right.</p>
+      </div>
+
+      <aside class="board" aria-label="Today's specials">
+        <div class="board-head">
+          <h2>Today's catch</h2>
+          <span class="board-date">Landed this morning</span>
+        </div>
+        <ul>
+          <li>
+            <span class="dish">Oak-grilled striped bass<span class="tag">GF</span></span><span class="price">$29</span>
+            <span class="desc">Charred lemon, salsa verde, fingerling potatoes</span>
+          </li>
+          <li>
+            <span class="dish">Steamed mussels<span class="tag">GF</span></span><span class="price">$18</span>
+            <span class="desc">White wine, garlic, parsley. Bread on the side</span>
+          </li>
+          <li>
+            <span class="dish">Almond-crusted halibut</span><span class="price">$32</span>
+            <span class="desc">Brown butter, green beans. Contains tree nuts</span>
+          </li>
+          <li>
+            <span class="dish">Half dozen oysters<span class="tag">GF</span></span><span class="price">$17</span>
+            <span class="desc">North Cove and Eastbank, mignonette</span>
+          </li>
+        </ul>
+        <p class="board-foot">GF: made without gluten ingredients</p>
+      </aside>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap">
+        <h2>Visit us</h2>
+        <div class="visit-grid">
+          <div class="panel">
+            <h3>Hours</h3>
+            <table class="hours">
+              <tr><td>Monday</td><td>Closed</td></tr>
+              <tr><td>Tuesday to Thursday</td><td>11:30am to 9pm</td></tr>
+              <tr><td>Friday and Saturday</td><td>11:30am to 10pm</td></tr>
+              <tr><td>Sunday</td><td>11am to 8pm</td></tr>
+            </table>
+          </div>
+          <div class="panel">
+            <h3>Find us</h3>
+            <p>18 Wharf Street, Port Alder</p>
+            <p>Free lot behind the restaurant, entrance on Mill Lane</p>
+          </div>
+          <div class="panel">
+            <h3>Call</h3>
+            <p><a href="tel:5550142290">(555) 014-2290</a></p>
+            <p>Groups over 8 and catering, please call ahead</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Harbor Grill, Port Alder</span>
+      <span>A fictional business for a chatbot demo</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       THE WIDGET: this one line is all a business pastes into its site.
+       No data-backend-url here, so it runs in demo mode (no key, no cost).
+       =================================================================== -->
+  <script src="../widget/chat-widget.js" defer></script>
+</body>
+</html>
